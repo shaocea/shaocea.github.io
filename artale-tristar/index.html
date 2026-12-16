@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三曜淬鍊配點助手 · Artale</title>
+<meta name="description" content="依攻擊、防禦、生命目標與三色強化石庫存，逐次計算 Artale 三曜淬鍊配點及重置建議。">
+<link rel="icon" href="blue.svg"><link rel="stylesheet" href="style.css?v=7"><script src="app.js?v=7" defer></script>
+</head>
+<body>
+<header><div class="wrap nav">
+<div class="brand"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M24 2 34 16 24 28 14 16Z M24 2V28 M14 16H34 M10 17 22 32 22 43 5 32Z M38 17 26 32V43L43 32Z M5 32L13 30 22 43 M43 32 35 30 26 43"/><path d="M24 3 33 16 24 27Z" fill="currentColor"/></svg>三曜淬鍊 <span>ARTALE</span></div>
+<div class="navBtns"><button id="histBtn"><i data-i="history"></i>紀錄</button><button id="helpBtn"><i data-i="book"></i>使用說明</button></div>
+</div></header>
+<main class="wrap">
+<div class="heading"><h1>配點助手</h1><span id="saved"><i data-i="save"></i>進度儲存於此裝置</span></div>
+<div class="layout">
+<section class="panel config">
+<h2><i data-i="settings"></i>目標與庫存</h2>
+<div class="presets" id="presets"><button>10 / 10 / 0</button><button>10 / 0 / 10</button><button>0 / 10 / 10</button></div>
+<div class="fields" id="fields"><span>強化類型</span><span>目標階段</span><span>目前庫存</span></div>
+<hr>
+<h2><i data-i="bag"></i>配點模式</h2>
+<div id="modes" role="group" aria-label="配點模式">
+  <button type="button" data-mode="stock">
+    <strong>不看市價</strong>
+    <span>只用庫存。同量時先用綠，再用藍、紅。</span>
+  </button>
+  <button type="button" data-mode="balanced">
+    <strong>參考市價</strong>
+    <span>盡量省高價石。缺石時提供補石建議。</span>
+  </button>
+</div>
+<div id="market">
+<div class="market-head">每顆市價（楓幣）<button id="defaultPrice" class="link" type="button">還原預設單價</button></div>
+<div id="prices"></div>
+<div id="worth"></div>
+</div>
+<hr>
+<h2><i data-i="reset"></i>重置策略</h2>
+<select id="wait" aria-label="重置策略"><option value="0">隨時可重置</option><option value="3">每輪至少強化 3 次</option><option value="5">每輪至少強化 5 次</option><option value="10">每輪至少強化 10 次</option><option value="30">無法達標才重置</option></select>
+<div class="hint">每次重置需 100,000 楓幣。誤按可用「復原」還原紀錄。</div>
+<p role="alert" id="error"></p>
+</section>
+<div class="right">
+<section class="panel results">
+<div class="scene" id="scene">
+<div class="recommend"><span>下一步建議</span></div>
+<div class="relic">
+<svg viewBox="-170 -80 340 160" class="orbit" fill="none" stroke="currentColor">
+<circle r="70" stroke-dasharray="1 6"/><circle r="63" opacity=".5"/><path d="M-80 0 0 -77 80 0 0 77Z" opacity=".4"/>
+<ellipse rx="132" ry="32" transform="rotate(-13)" opacity=".65"/><ellipse rx="114" ry="25" transform="rotate(15)" opacity=".44"/>
+<g fill="currentColor" stroke="none"><path id="spark" d="M-7 0-1 -1 0 -10 1 -1 7 0 1 1 0 10 -1 1Z"/>
+<use href="#spark" x="-97" y="-37"/><use href="#spark" x="95" y="39"/><use href="#spark" x="-127" y="30"/><use href="#spark" x="127" y="-30"/>
+<circle cx="-75" cy="46" r="2.5"/><circle cx="80" cy="-43" r="2.5"/><circle cx="0" cy="-76" r="3"/></g>
+</svg>
+<img id="hero" alt="" src="blue.svg"><div id="emblem"></div>
+</div>
+<div aria-live="polite"><h2 id="advice">計算中</h2><div id="sub">正在分析目標與庫存</div></div>
+</div>
+<div class="metrics">
+<div><span>目前成功率</span><strong id="p"></strong></div>
+<div><span>剩餘次數</span><strong id="n"></strong></div>
+<div><span>本輪達標率</span><strong id="raw"></strong></div>
+<div><span id="overallLabel">庫存達標率</span><strong id="overall"></strong></div>
+</div>
+<div id="estimate" hidden></div>
+</section>
+<section class="panel play">
+<div class="between"><h2><i data-i="layers"></i>本輪進度</h2><button class="link" id="editBtn"><i data-i="pen"></i>校正進度</button></div>
+<div id="meters"></div>
+<div class="actions"><button id="yes"><i data-i="check"></i>強化成功</button><button id="no"><i data-i="x"></i>強化失敗</button></div>
+<div class="bottom"><button id="undo"><i data-i="undo"></i>復原</button><span id="summary"></span><button id="reset"><i data-i="reset"></i>全部重置</button></div>
+</section>
+</div>
+</div>
+<footer><span>Artale 玩家工具 · 僅供手動記錄</span><a href="https://artale.live/tw/guide/wbt0qxnqgqadoyavmoej6aby" target="_blank" rel="noopener noreferrer">官方淬鍊教學</a></footer>
+</main>
+<dialog id="modal"><div class="between"><h2 id="title"></h2><button aria-label="關閉" id="close"><i data-i="x"></i></button></div><div id="content"></div></dialog>
+</body></html>
