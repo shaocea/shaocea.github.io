@@ -15,7 +15,7 @@ const svg=id=>'<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=svg(e.dataset.i))
 const colors=['red','blue','green'],names=['攻擊','防禦','生命'],gems=['緋紅','湛藍','翠綠']
 const label=i=>'<span class="label"><img alt="" src="'+colors[i]+'.svg">'+names[i]+'</span>'
-const init={inv:[300,300,300],goal:[0,10,10],price:[110000,70000,5000],lv:[0,0,0],p:0,n:30,wait:0,mode:'balanced',resets:0,log:[]}
+const init={inv:[300,300,300],goal:[0,10,10],price:[65000,30000,500],lv:[0,0,0],p:0,n:30,wait:0,mode:'balanced',resets:0,log:[]}
 const key='tristar_v5',clone=x=>JSON.parse(JSON.stringify(x))
 let state=clone(init),back=[],id=0,timer,choice=-5
 function migrate(old){
